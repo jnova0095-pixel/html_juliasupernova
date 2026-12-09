@@ -1354,6 +1354,20 @@
             max-width: calc(min(58vh, 580px) * 0.5625 * 2 + 1.25rem + 60px + 1rem);
         }
 
+        /* The widened carousel (above) can combine with the sidebar to
+           need more room than fits inside the 1100px page container,
+           before the existing 900px mobile breakpoint would otherwise
+           kick in — without this, flex-wrap drops the sidebar onto its
+           own row instead of cleanly stacking it below the gallery like
+           every narrower layout already does. Force that same clean
+           stack a bit earlier, just for carousel pages. */
+        @media (max-width: 1080px) {
+            .pd-top:has(> .project-gallery.carousel3) {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+
         /* Cap the hero video by height (not column width) so a single
            vertical clip doesn't blow past the fold on a laptop screen */
         .pd-top .project-gallery.single:not(.has-horizontal) {
@@ -2916,50 +2930,39 @@
             background: rgba(28, 27, 27, 0.1);
         }
 
-        .logo-grid {
-            margin-top: 2.5rem;
+        /* Flat logo wall — no grid lines/cells, just evenly spaced marks
+           in muted grayscale that bloom to full color on hover. */
+        .logo-row {
+            margin-top: 2.75rem;
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            border: 1px solid rgba(28, 27, 27, 0.15);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            background: var(--bg-card);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            row-gap: 2.75rem;
+            column-gap: clamp(2.5rem, 6vw, 5rem);
         }
 
-        .logo-grid-cell {
+        .logo-row-item {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 170px;
-            padding: 1.5rem;
-            border-right: 1px solid rgba(28, 27, 27, 0.15);
-            border-bottom: 1px solid rgba(28, 27, 27, 0.15);
             cursor: pointer;
-            transition: background 0.3s cubic-bezier(0.4,0,0.2,1);
         }
 
-        .logo-grid-cell:hover {
-            background: rgba(190, 242, 124, 0.08);
-        }
-
-        .logo-grid-cell:nth-child(3n) {
-            border-right: none;
-        }
-
-        .logo-grid-cell:nth-last-child(-n+3) {
-            border-bottom: none;
-        }
-
-        .logo-grid-cell img {
-            height: 38px;
+        .logo-row-item img {
+            height: 32px;
             width: auto;
-            max-width: 75%;
+            max-width: 160px;
             object-fit: contain;
-            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+            filter: grayscale(1);
+            opacity: 0.55;
+            transition: filter 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s cubic-bezier(0.4,0,0.2,1), transform 0.3s cubic-bezier(0.4,0,0.2,1);
         }
 
-        .logo-grid-cell:hover img {
+        .logo-row-item:hover img {
+            filter: grayscale(0);
+            opacity: 1;
             transform: scale(1.08);
         }
 
@@ -2967,42 +2970,38 @@
            others at the same pixel height (thin script, squat badge,
            compact icon), so they get a deliberate size bump. Durable
            reads larger than the rest, so it gets a size reduction. */
-        .logo-grid-cell img.logo-lg {
-            height: 54px;
+        .logo-row-item img.logo-lg {
+            height: 44px;
         }
 
-        .logo-grid-cell img.logo-sm {
-            height: 30px;
+        .logo-row-item img.logo-sm {
+            height: 26px;
         }
 
         /* PolarPro, on top of the shared .logo-lg bump, gets another 5%. */
-        .logo-grid-cell img.logo-xl {
-            height: 57px;
+        .logo-row-item img.logo-xl {
+            height: 46px;
         }
 
         @media (max-width: 700px) {
-            .logo-grid {
-                grid-template-columns: repeat(3, 1fr);
+            .logo-row {
+                column-gap: 2rem;
+                row-gap: 2rem;
             }
 
-            .logo-grid-cell {
-                height: 96px;
-                padding: 0.85rem;
-            }
-
-            .logo-grid-cell img {
+            .logo-row-item img {
                 height: 22px;
             }
 
-            .logo-grid-cell img.logo-lg {
+            .logo-row-item img.logo-lg {
                 height: 30px;
             }
 
-            .logo-grid-cell img.logo-sm {
+            .logo-row-item img.logo-sm {
                 height: 17px;
             }
 
-            .logo-grid-cell img.logo-xl {
+            .logo-row-item img.logo-xl {
                 height: 32px;
             }
         }
@@ -4793,18 +4792,18 @@
                         </div>
                     </div>
 
-                    <!-- Claude (horizontal showreel piece) -->
-                    <div class="showreel-card horizontal" onclick="openProject('claude')">
+                    <!-- Wix Harmony (horizontal showreel piece) — page not built yet,
+                         not clickable until it exists -->
+                    <div class="showreel-card horizontal">
                         <video autoplay muted loop playsinline preload="metadata">
-                            <source src="https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/claude-grid.mp4" type="video/mp4">
+                            <source src="https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-16x9-hook-1-grid.mp4" type="video/mp4">
                         </video>
                         <div class="showreel-overlay">
                             <div class="showreel-overlay-content">
                                 <div>
-                                    <div class="showreel-overlay-title">Claude</div>
-                                    <div class="showreel-overlay-tag">Spec ad</div>
+                                    <div class="showreel-overlay-title">Wix Harmony</div>
+                                    <div class="showreel-overlay-tag">Coming Soon</div>
                                 </div>
-                                <div class="showreel-expand">&#8599;</div>
                             </div>
                         </div>
                     </div>
@@ -4814,13 +4813,14 @@
 
         <section class="clients-section" id="clients">
             <p class="section-label reveal">Stories Told For</p>
-            <div class="logo-grid reveal">
-                <div class="logo-grid-cell" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
-                <div class="logo-grid-cell" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
-                <div class="logo-grid-cell" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
-                <div class="logo-grid-cell" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
-                <div class="logo-grid-cell" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
-                <div class="logo-grid-cell" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
+            <div class="logo-row reveal">
+                <div class="logo-row-item" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
+                <div class="logo-row-item" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
+                <div class="logo-row-item" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
+                <div class="logo-row-item" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
+                <div class="logo-row-item" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
+                <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
+                <div class="logo-row-item"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
             </div>
         </section>
 
@@ -4844,6 +4844,38 @@
 
                 <div class="social-carousel-stage">
                     <div class="social-carousel-strip" id="social-carousel-strip">
+                        <!-- Headspace -->
+                        <div class="showreel-card sc-item" onclick="openProject('headspace')">
+                            <video autoplay muted loop playsinline preload="metadata">
+                                <source src="https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/headspace-grid.mp4" type="video/mp4">
+                            </video>
+                            <div class="showreel-overlay">
+                                <div class="showreel-overlay-content">
+                                    <div>
+                                        <div class="showreel-overlay-title">Headspace</div>
+                                        <div class="showreel-overlay-tag">Spec work</div>
+                                    </div>
+                                    <div class="showreel-expand">&#8599;</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Claude -->
+                        <div class="showreel-card sc-item" onclick="openProject('claude')">
+                            <video autoplay muted loop playsinline preload="metadata">
+                                <source src="https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/claude-grid.mp4" type="video/mp4">
+                            </video>
+                            <div class="showreel-overlay">
+                                <div class="showreel-overlay-content">
+                                    <div>
+                                        <div class="showreel-overlay-title">Claude</div>
+                                        <div class="showreel-overlay-tag">Spec ad</div>
+                                    </div>
+                                    <div class="showreel-expand">&#8599;</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- K&F Concept — instructions -->
                         <div class="showreel-card sc-item" onclick="openProject('kfconcept')">
                             <video autoplay muted loop playsinline preload="metadata">
