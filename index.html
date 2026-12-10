@@ -1201,6 +1201,10 @@
             aspect-ratio: 16/9;
         }
 
+        .project-gallery-item.square {
+            aspect-ratio: 1/1;
+        }
+
         .project-gallery-item video {
             width: 100%;
             height: 100%;
@@ -1385,7 +1389,8 @@
            stack a bit earlier, just for carousel pages. */
         @media (max-width: 1080px) {
             .pd-top:has(> .project-gallery.carousel3),
-            .pd-top:has(> .project-gallery.format-switcher) {
+            .pd-top:has(> .project-gallery.format-switcher),
+            .pd-top:has(> .project-gallery.multi-format-switcher) {
                 flex-direction: column;
                 gap: 2rem;
             }
@@ -1402,7 +1407,8 @@
             gap: 1rem;
         }
 
-        .pd-top .project-gallery.format-switcher {
+        .pd-top .project-gallery.format-switcher,
+        .pd-top .project-gallery.multi-format-switcher {
             width: auto;
             max-width: 100%;
         }
@@ -1434,6 +1440,30 @@
             font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
             font-size: 0.85rem;
             color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Several independent hook/format switchers on one page (Bazaart:
+           a separate product per concept, each with its own hooks), as
+           opposed to the single-concept case above (Wix Harmony). */
+        .project-gallery.multi-format-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .fs-concept-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .fs-concept-label {
+            font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
             text-align: center;
         }
 
@@ -1836,6 +1866,16 @@
             }
 
             .project-gallery.format-switcher .fs-video-wrap {
+                height: min(50vh, 480px);
+            }
+
+            .project-gallery.multi-format-switcher {
+                flex-direction: column;
+                max-width: 420px;
+                gap: 2rem;
+            }
+
+            .fs-concept-block .fs-video-wrap {
                 height: min(50vh, 480px);
             }
 
@@ -5019,7 +5059,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')"><img src="client-lifesum.svg" alt="Lifesum" loading="lazy"></div>
-                    <div class="logo-row-item"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
                     <div class="logo-row-item"><img src="client-headway.png" alt="Headway" loading="lazy"></div>
                     <!-- Duplicate set so the track loops seamlessly -->
                     <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
@@ -5030,7 +5070,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')" aria-hidden="true"><img src="client-lifesum.svg" alt="" loading="lazy"></div>
-                    <div class="logo-row-item" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" aria-hidden="true"><img src="client-headway.png" alt="" loading="lazy"></div>
                 </div>
             </div>
@@ -6663,6 +6703,48 @@
                     { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/lifesum-detail.mp4', orientation: 'vertical' }
                 ]
             },
+            bazaart: {
+                title: 'Bazaart — Product Photos, No Studio',
+                tags: ['Client Work'],
+                tagStyle: 'client',
+                objective: ['Show how a small reseller turns one phone photo into a real product listing with Bazaart, not a software demo', 'Deliver content Bazaart can run across hooks and ratios from one shoot.'],
+                deliverables: '2 UGC concepts, each with extra hook variations and a 1:1 crop, delivered per Bazaart\'s monthly creator brief',
+                timeline: 'Delivered against Bazaart\'s April/May 2026 creator brief turnaround.',
+                challenge: 'Make an AI photo-editing app feel useful to someone actually reselling clothes and jewelry from their phone, not another productivity-app showcase.',
+                solution: [
+                    '**Shot it the way a reseller actually would.** A blouse relisted from a boutique, photographed on the bed; tortoiseshell hoop earrings, photographed on the kitchen counter — not a staged product shoot.',
+                    '**Used the actual features, on screen.** Bazaart\'s AI Photoshoot (Change outfit, Change background, Change pose) turning the flat blouse photo into an on-model listing image; the background tool dropping the earrings onto a clean studio backdrop.',
+                    '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
+                ],
+                result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
+                videoConcepts: [
+                    {
+                        label: 'Concept 1 — Resale blouse',
+                        caption: 'From phone photo to on-model listing image.',
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: 'Concept 2 — Resale earrings',
+                        caption: 'Clean studio background, straight from a phone photo.',
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
             polarpro: {
                 title: 'PolarPro',
                 tags: ['Brand Collaboration'],
@@ -7081,7 +7163,27 @@
 
             if (p.formatSwitcher) {
                 gallery.className = 'project-gallery format-switcher';
-                renderFormatSwitcher(gallery, p);
+                renderFormatSwitcher(gallery, p.hooks);
+                showPage('project-detail', 'none');
+                setProjectUrl(id, historyMode);
+                return;
+            }
+
+            if (p.videoConcepts) {
+                gallery.className = 'project-gallery multi-format-switcher';
+                gallery.innerHTML = '';
+                p.videoConcepts.forEach(concept => {
+                    const block = document.createElement('div');
+                    block.className = 'fs-concept-block';
+                    const label = document.createElement('p');
+                    label.className = 'fs-concept-label';
+                    label.textContent = concept.label;
+                    block.appendChild(label);
+                    const switcherEl = document.createElement('div');
+                    block.appendChild(switcherEl);
+                    gallery.appendChild(block);
+                    renderFormatSwitcher(switcherEl, concept.hooks, concept.caption);
+                });
                 showPage('project-detail', 'none');
                 setProjectUrl(id, historyMode);
                 return;
@@ -7113,7 +7215,9 @@
                 const cell = document.createElement('div');
                 cell.className = 'project-gallery-cell' + (v.orientation === 'horizontal' ? ' horizontal' : '');
                 const item = document.createElement('div');
-                item.className = 'project-gallery-item' + (v.orientation === 'horizontal' ? ' horizontal' : '');
+                item.className = 'project-gallery-item'
+                    + (v.orientation === 'horizontal' ? ' horizontal' : '')
+                    + (v.orientation === 'square' ? ' square' : '');
                 const video = document.createElement('video');
                 video.controls = true;
                 video.preload = 'metadata';
@@ -7190,32 +7294,37 @@
         // One video, with tabs to pick the hook and the aspect ratio, so a
         // single shoot visibly repurposes into every placement a client
         // needs instead of a fixed gallery of separate clips.
-        function renderFormatSwitcher(gallery, p) {
+        function renderFormatSwitcher(gallery, hooks, caption) {
             let activeHook = 0;
-            let activeFormat = 0;
+            // null = nothing picked yet. A hook with only one format starts
+            // this way instead of auto-selecting it, so a single-format
+            // hook (e.g. Bazaart's earrings concept, 1:1 only) doesn't look
+            // pre-chosen before the viewer has actually clicked anything.
+            let activeFormat = hooks[0].formats.length > 1 ? 0 : null;
 
             gallery.innerHTML =
                 '<div class="fs-tabs fs-hooks"></div>' +
                 '<div class="fs-video-wrap"><video class="fs-video" controls playsinline preload="metadata"><source type="video/mp4"></video></div>' +
                 '<div class="fs-tabs fs-formats"></div>' +
-                '<p class="fs-caption">Same shoot, repurposed for every placement.</p>';
+                '<p class="fs-caption">' + (caption || 'Same shoot, repurposed for every placement.') + '</p>';
 
             const hookTabs = gallery.querySelector('.fs-hooks');
             const formatTabs = gallery.querySelector('.fs-formats');
             const videoWrap = gallery.querySelector('.fs-video-wrap');
+            const captionEl = gallery.querySelector('.fs-caption');
             const video = gallery.querySelector('.fs-video');
             const source = video.querySelector('source');
 
             function renderHookTabs() {
                 hookTabs.innerHTML = '';
-                p.hooks.forEach((h, i) => {
+                hooks.forEach((h, i) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'filter-btn' + (i === activeHook ? ' active' : '');
                     btn.textContent = h.label;
                     btn.addEventListener('click', () => {
                         activeHook = i;
-                        activeFormat = 0;
+                        activeFormat = hooks[i].formats.length > 1 ? 0 : null;
                         renderHookTabs();
                         renderFormatTabs();
                     });
@@ -7225,7 +7334,7 @@
 
             function renderFormatTabs() {
                 formatTabs.innerHTML = '';
-                p.hooks[activeHook].formats.forEach((f, i) => {
+                hooks[activeHook].formats.forEach((f, i) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'filter-btn' + (i === activeFormat ? ' active' : '');
@@ -7241,7 +7350,14 @@
             }
 
             function updateVideo() {
-                const f = p.hooks[activeHook].formats[activeFormat];
+                if (activeFormat === null) {
+                    videoWrap.style.display = 'none';
+                    captionEl.style.display = 'none';
+                    return;
+                }
+                videoWrap.style.display = '';
+                captionEl.style.display = '';
+                const f = hooks[activeHook].formats[activeFormat];
                 videoWrap.style.aspectRatio = f.ratio;
                 if (source.getAttribute('src') !== f.src) {
                     source.src = f.src;
