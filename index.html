@@ -3202,6 +3202,14 @@
             transform: scale(1.08);
         }
 
+        /* Bazaart's source file is the only logo with real color in it, so
+           a plain hover rule would make it stand out from every other logo
+           (which has no color to reveal). Keep it flat/grayscale like the
+           rest, still with the same opacity/scale pop on hover. */
+        .logo-row-item:hover img.no-color-hover {
+            filter: grayscale(1);
+        }
+
         /* Coke Zero, Maggi and PolarPro read visually smaller than the
            others at the same pixel height (thin script, squat badge,
            compact icon), so they get a deliberate size bump. Durable
@@ -5059,7 +5067,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')"><img src="client-lifesum.svg" alt="Lifesum" loading="lazy"></div>
-                    <div class="logo-row-item" onclick="openProject('bazaart')"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')"><img class="no-color-hover" src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
                     <div class="logo-row-item"><img src="client-headway.png" alt="Headway" loading="lazy"></div>
                     <!-- Duplicate set so the track loops seamlessly -->
                     <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
@@ -5070,7 +5078,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')" aria-hidden="true"><img src="client-lifesum.svg" alt="" loading="lazy"></div>
-                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img class="no-color-hover" src="client-bazaart.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" aria-hidden="true"><img src="client-headway.png" alt="" loading="lazy"></div>
                 </div>
             </div>
