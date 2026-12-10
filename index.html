@@ -1201,6 +1201,10 @@
             aspect-ratio: 16/9;
         }
 
+        .project-gallery-item.square {
+            aspect-ratio: 1/1;
+        }
+
         .project-gallery-item video {
             width: 100%;
             height: 100%;
@@ -5019,7 +5023,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')"><img src="client-lifesum.svg" alt="Lifesum" loading="lazy"></div>
-                    <div class="logo-row-item"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
                     <div class="logo-row-item"><img src="client-headway.png" alt="Headway" loading="lazy"></div>
                     <!-- Duplicate set so the track loops seamlessly -->
                     <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
@@ -5030,7 +5034,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')" aria-hidden="true"><img src="client-lifesum.svg" alt="" loading="lazy"></div>
-                    <div class="logo-row-item" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" aria-hidden="true"><img src="client-headway.png" alt="" loading="lazy"></div>
                 </div>
             </div>
@@ -6663,6 +6667,27 @@
                     { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/lifesum-detail.mp4', orientation: 'vertical' }
                 ]
             },
+            bazaart: {
+                title: 'Bazaart — Product Photos, No Studio',
+                tags: ['Client Work'],
+                tagStyle: 'client',
+                objective: ['Show how a small reseller turns one phone photo into a real product listing with Bazaart, not a software demo', 'Deliver content Bazaart can run across hooks and ratios from one shoot.'],
+                deliverables: '2 UGC concepts, each with extra hook variations and a 1:1 crop, delivered per Bazaart\'s monthly creator brief',
+                timeline: 'Delivered against Bazaart\'s April/May 2026 creator brief turnaround.',
+                challenge: 'Make an AI photo-editing app feel useful to someone actually reselling clothes and jewelry from their phone, not another productivity-app showcase.',
+                solution: [
+                    '**Shot it the way a reseller actually would.** A blouse relisted from a boutique, photographed on the bed; tortoiseshell hoop earrings, photographed on the kitchen counter — not a staged product shoot.',
+                    '**Used the actual features, on screen.** Bazaart\'s AI Photoshoot (Change outfit, Change background, Change pose) turning the flat blouse photo into an on-model listing image; the background tool dropping the earrings onto a clean studio backdrop.',
+                    '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
+                ],
+                result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
+                galleryStyle: 'stacked',
+                videos: [
+                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4', orientation: 'vertical', caption: 'Concept 1: Resale blouse — from phone photo to on-model listing image' },
+                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4', orientation: 'square', caption: 'Concept 1, delivered as 1:1' },
+                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4', orientation: 'square', caption: 'Concept 2: Resale earrings — clean background, delivered as 1:1' }
+                ]
+            },
             polarpro: {
                 title: 'PolarPro',
                 tags: ['Brand Collaboration'],
@@ -7113,7 +7138,9 @@
                 const cell = document.createElement('div');
                 cell.className = 'project-gallery-cell' + (v.orientation === 'horizontal' ? ' horizontal' : '');
                 const item = document.createElement('div');
-                item.className = 'project-gallery-item' + (v.orientation === 'horizontal' ? ' horizontal' : '');
+                item.className = 'project-gallery-item'
+                    + (v.orientation === 'horizontal' ? ' horizontal' : '')
+                    + (v.orientation === 'square' ? ' square' : '');
                 const video = document.createElement('video');
                 video.controls = true;
                 video.preload = 'metadata';
