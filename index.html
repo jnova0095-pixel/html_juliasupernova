@@ -1389,7 +1389,8 @@
            stack a bit earlier, just for carousel pages. */
         @media (max-width: 1080px) {
             .pd-top:has(> .project-gallery.carousel3),
-            .pd-top:has(> .project-gallery.format-switcher) {
+            .pd-top:has(> .project-gallery.format-switcher),
+            .pd-top:has(> .project-gallery.concept-switcher) {
                 flex-direction: column;
                 gap: 2rem;
             }
@@ -1406,7 +1407,27 @@
             gap: 1rem;
         }
 
-        .pd-top .project-gallery.format-switcher {
+        /* Concept switcher (Bazaart): several videos on one page, each with
+           its own hook/format switcher underneath. Only one switcher is
+           ever mounted — picking a concept tab re-renders it in place — so
+           this wraps the exact same format-switcher markup/CSS with one
+           extra tab row on top, rather than a separate layout. */
+        .project-gallery.concept-switcher {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .fs-concept-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .pd-top .project-gallery.format-switcher,
+        .pd-top .project-gallery.concept-switcher {
             width: auto;
             max-width: 100%;
         }
@@ -1839,7 +1860,8 @@
                 gap: 1rem;
             }
 
-            .project-gallery.format-switcher .fs-video-wrap {
+            .project-gallery.format-switcher .fs-video-wrap,
+            .fs-concept-body .fs-video-wrap {
                 height: min(50vh, 480px);
             }
 
@@ -6680,7 +6702,7 @@
                 tags: ['Client Work'],
                 tagStyle: 'client',
                 objective: ['Show how a small reseller turns one phone photo into a real product listing with Bazaart, not a software demo', 'Deliver content Bazaart can run across hooks and ratios from one shoot.'],
-                deliverables: '2 UGC concepts, each with extra hook variations and a 1:1 crop, delivered per Bazaart\'s monthly creator brief',
+                deliverables: '2 UGC concepts, each with 2 hook variations and a 1:1 crop, delivered per Bazaart\'s monthly creator brief',
                 timeline: 'Delivered against Bazaart\'s April/May 2026 creator brief turnaround.',
                 challenge: 'Make an AI photo-editing app feel useful to someone actually reselling clothes and jewelry from their phone, not another productivity-app showcase.',
                 solution: [
@@ -6689,21 +6711,46 @@
                     '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
                 ],
                 result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
-                formatSwitcher: true,
-                hooks: [
+                conceptSwitcher: true,
+                videoConcepts: [
                     {
                         label: 'Concept 1 — Resale blouse',
                         caption: 'From phone photo to on-model listing image.',
-                        formats: [
-                            { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
-                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
+                                ]
+                            },
+                            {
+                                label: 'Hook 2',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-2-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
+                                ]
+                            }
                         ]
                     },
                     {
                         label: 'Concept 2 — Resale earrings',
                         caption: 'Clean studio background, straight from a phone photo.',
-                        formats: [
-                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-hook-1-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
+                                ]
+                            },
+                            {
+                                label: 'Hook 2',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-hook-2-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
+                                ]
+                            }
                         ]
                     }
                 ]
@@ -7127,6 +7174,42 @@
             if (p.formatSwitcher) {
                 gallery.className = 'project-gallery format-switcher';
                 renderFormatSwitcher(gallery, p.hooks);
+                showPage('project-detail', 'none');
+                setProjectUrl(id, historyMode);
+                return;
+            }
+
+            // Several videos on one page (Bazaart: a separate concept per
+            // product), each with its own hook/format switcher — but only
+            // one switcher ever mounted at a time. Selecting a concept
+            // re-renders the single switcher in place rather than showing
+            // every concept's switcher side by side (which is what made an
+            // earlier version of this overflow the page).
+            if (p.conceptSwitcher) {
+                gallery.className = 'project-gallery concept-switcher';
+                gallery.innerHTML = '<div class="fs-tabs fs-concepts"></div><div class="fs-concept-body"></div>';
+                const conceptTabs = gallery.querySelector('.fs-concepts');
+                const switcherHost = gallery.querySelector('.fs-concept-body');
+                let activeConcept = 0;
+
+                function renderConceptTabs() {
+                    conceptTabs.innerHTML = '';
+                    p.videoConcepts.forEach((c, i) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'filter-btn' + (i === activeConcept ? ' active' : '');
+                        btn.textContent = c.label;
+                        btn.addEventListener('click', () => {
+                            activeConcept = i;
+                            renderConceptTabs();
+                            renderFormatSwitcher(switcherHost, p.videoConcepts[i].hooks, p.videoConcepts[i].caption);
+                        });
+                        conceptTabs.appendChild(btn);
+                    });
+                }
+
+                renderConceptTabs();
+                renderFormatSwitcher(switcherHost, p.videoConcepts[0].hooks, p.videoConcepts[0].caption);
                 showPage('project-detail', 'none');
                 setProjectUrl(id, historyMode);
                 return;
