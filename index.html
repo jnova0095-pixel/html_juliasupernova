@@ -1633,8 +1633,136 @@
             margin-bottom: 0.6rem;
         }
 
+        /* Three concepts pitched, one chosen — a condensed version of the
+           original pitch deck's own per-concept layout (truth + idea),
+           shown so a prospective client can see the thinking that led to
+           the delivered piece, not just the result. Optional: only
+           rendered when a campaign declares p.concepts. */
+        .pd-concepts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .pd-concept-card {
+            flex: 1 1 240px;
+            min-width: 220px;
+            padding: 1.25rem 1.4rem;
+            border: 1px solid rgba(28, 27, 27, 0.12);
+            border-radius: var(--radius-md);
+        }
+
+        .pd-concept-card.selected {
+            border-color: var(--accent-green-dark);
+            background: rgba(190, 242, 124, 0.1);
+        }
+
+        .pd-concept-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pd-concept-num {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background: rgba(28, 27, 27, 0.06);
+            border-radius: var(--radius-full);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .pd-concept-card.selected .pd-concept-num {
+            background: rgba(190, 242, 124, 0.4);
+            color: var(--text-primary);
+        }
+
+        .pd-concept-selected-tag {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-green-dark);
+            font-weight: 700;
+        }
+
+        .pd-concept-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .pd-concept-truth {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+
+        .pd-concept-idea {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        @media (max-width: 900px) {
+            .pd-concepts {
+                flex-direction: column;
+            }
+
+            .pd-concept-card {
+                min-width: 0;
+            }
+        }
+
         .pd-bullets li:last-child {
             margin-bottom: 0;
+        }
+
+        /* Real screenshots of the delivered site, backing up the
+           "built it on camera" claim with proof instead of just a
+           description. Optional: only rendered when a campaign
+           declares p.siteScreenshots. */
+        .pd-shots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .pd-shot-card {
+            flex: 1 1 240px;
+            min-width: 200px;
+            max-width: 320px;
+        }
+
+        .pd-shot-card img {
+            width: 100%;
+            display: block;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(28, 27, 27, 0.12);
+        }
+
+        .pd-shot-caption {
+            margin-top: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        @media (max-width: 900px) {
+            .pd-shots {
+                flex-direction: column;
+            }
+
+            .pd-shot-card {
+                min-width: 0;
+                max-width: none;
+            }
         }
 
         @media (max-width: 900px) {
@@ -5807,6 +5935,10 @@
                 </div>
 
                 <div class="pd-body">
+                    <div class="pd-body-block" id="project-detail-concepts-block" style="display:none;">
+                        <p class="pd-label">The Pitch</p>
+                        <div id="project-detail-concepts" class="pd-concepts"></div>
+                    </div>
                     <div class="pd-body-block">
                         <p class="pd-label">The Challenge</p>
                         <p id="project-detail-challenge"></p>
@@ -5814,6 +5946,10 @@
                     <div class="pd-body-block">
                         <p class="pd-label">The Solution</p>
                         <ul id="project-detail-solution" class="pd-bullets"></ul>
+                    </div>
+                    <div class="pd-body-block" id="project-detail-shots-block" style="display:none;">
+                        <p class="pd-label">The Real Site</p>
+                        <div id="project-detail-shots" class="pd-shots"></div>
                     </div>
                     <div class="pd-body-block">
                         <p class="pd-label">The Result</p>
@@ -6571,11 +6707,35 @@
                 deliverables: '1 UGC concept, 3 hook variations, delivered in 4 aspect ratios (9:16, 4:5, 1:1, 16:9)',
                 timeline: 'Concept pitch to multi-format delivery.',
                 challenge: 'Make a brand-new AI website builder feel real and personal, in a format built for the feed, not a product demo.',
+                concepts: [
+                    {
+                        title: 'Ideas Everywhere',
+                        truth: 'I have a lot of ideas, and no idea where to start.',
+                        idea: 'A personal system for sorting my own messy ideas into projects, built with Wix Harmony, that gives me one next step a day.'
+                    },
+                    {
+                        title: 'Café Supernova',
+                        truth: 'An idea doesn\'t need to be serious to be worth building.',
+                        idea: 'Turn my apartment into a café for a day and give it a real Wix Harmony menu site — friends order on an iPad, checkout costs one hug.',
+                        selected: true
+                    },
+                    {
+                        title: 'The Unproductivity Tool',
+                        truth: 'I plan my work down to the minute. Rest only happens if there\'s time left, and there never is.',
+                        idea: 'A Wix Harmony site that gives me one small, unproductive task a day — buy the most colorful ice cream I can find, watch clouds for 15 minutes.'
+                    }
+                ],
                 solution: [
                     '**A real party, not a staged demo.** Turned my own apartment into "Café Supernova" for a day: friends ordered real drinks from a real menu site, and checkout cost one hug.',
                     '**Built it on camera, start to finish.** Described the café to Aria, Wix Harmony\'s AI agent, in my own words, then shaped the drink menu, colors and ordering flow by hand before hitting publish.',
                     '**Three hooks, one story.** Wrote and filmed three different cold opens for the same edit, so Wix could test which one hooks people faster.',
                     '**One shoot, four formats.** Delivered all three hooks in 9:16, 4:5, 1:1 and 16:9 — the toggle below is the actual deliverable, not a mockup.'
+                ],
+                siteScreenshots: [
+                    { src: 'wixharmony-site-hero.jpg', caption: 'The landing page Aria and I built — hours, date, "we accept hugs only."' },
+                    { src: 'wixharmony-site-specials-2.jpg', caption: 'The specials menu — real drinks, real descriptions.' },
+                    { src: 'wixharmony-site-specials-1.jpg', caption: 'More of the menu, same build.' },
+                    { src: 'wixharmony-site-order.jpg', caption: 'The order form friends actually used — checkout costs one hug.' }
                 ],
                 result: 'Delivered as part of Wix\'s official Wix Harmony creator partnership: 3 hook variations across 4 aspect ratios, ready for every placement Wix runs it in.',
                 formatSwitcher: true,
@@ -6837,6 +6997,73 @@
             document.getElementById('project-detail-deliverables').textContent = p.deliverables;
             document.getElementById('project-detail-timeline').textContent = p.timeline;
             document.getElementById('project-detail-challenge').textContent = p.challenge;
+
+            const conceptsBlock = document.getElementById('project-detail-concepts-block');
+            const conceptsWrap = document.getElementById('project-detail-concepts');
+            conceptsWrap.innerHTML = '';
+            if (p.concepts) {
+                conceptsBlock.style.display = '';
+                p.concepts.forEach((c, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'pd-concept-card' + (c.selected ? ' selected' : '');
+
+                    const top = document.createElement('div');
+                    top.className = 'pd-concept-top';
+                    const num = document.createElement('span');
+                    num.className = 'pd-concept-num';
+                    num.textContent = 'Concept ' + String(i + 1).padStart(2, '0');
+                    top.appendChild(num);
+                    if (c.selected) {
+                        const sel = document.createElement('span');
+                        sel.className = 'pd-concept-selected-tag';
+                        sel.textContent = 'Selected';
+                        top.appendChild(sel);
+                    }
+                    card.appendChild(top);
+
+                    const title = document.createElement('p');
+                    title.className = 'pd-concept-title';
+                    title.textContent = c.title;
+                    card.appendChild(title);
+
+                    const truth = document.createElement('p');
+                    truth.className = 'pd-concept-truth';
+                    truth.textContent = '"' + c.truth + '"';
+                    card.appendChild(truth);
+
+                    const idea = document.createElement('p');
+                    idea.className = 'pd-concept-idea';
+                    idea.textContent = c.idea;
+                    card.appendChild(idea);
+
+                    conceptsWrap.appendChild(card);
+                });
+            } else {
+                conceptsBlock.style.display = 'none';
+            }
+
+            const shotsBlock = document.getElementById('project-detail-shots-block');
+            const shotsWrap = document.getElementById('project-detail-shots');
+            shotsWrap.innerHTML = '';
+            if (p.siteScreenshots) {
+                shotsBlock.style.display = '';
+                p.siteScreenshots.forEach(s => {
+                    const card = document.createElement('div');
+                    card.className = 'pd-shot-card';
+                    const img = document.createElement('img');
+                    img.src = s.src;
+                    img.alt = s.caption;
+                    img.loading = 'lazy';
+                    card.appendChild(img);
+                    const caption = document.createElement('p');
+                    caption.className = 'pd-shot-caption';
+                    caption.textContent = s.caption;
+                    card.appendChild(caption);
+                    shotsWrap.appendChild(card);
+                });
+            } else {
+                shotsBlock.style.display = 'none';
+            }
 
             const solutionList = document.getElementById('project-detail-solution');
             solutionList.innerHTML = '';
