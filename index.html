@@ -1389,7 +1389,8 @@
            stack a bit earlier, just for carousel pages. */
         @media (max-width: 1080px) {
             .pd-top:has(> .project-gallery.carousel3),
-            .pd-top:has(> .project-gallery.format-switcher) {
+            .pd-top:has(> .project-gallery.format-switcher),
+            .pd-top:has(> .project-gallery.multi-format-switcher) {
                 flex-direction: column;
                 gap: 2rem;
             }
@@ -1406,7 +1407,8 @@
             gap: 1rem;
         }
 
-        .pd-top .project-gallery.format-switcher {
+        .pd-top .project-gallery.format-switcher,
+        .pd-top .project-gallery.multi-format-switcher {
             width: auto;
             max-width: 100%;
         }
@@ -1438,6 +1440,30 @@
             font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
             font-size: 0.85rem;
             color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Several independent hook/format switchers on one page (Bazaart:
+           a separate product per concept, each with its own hooks), as
+           opposed to the single-concept case above (Wix Harmony). */
+        .project-gallery.multi-format-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .fs-concept-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .fs-concept-label {
+            font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
             text-align: center;
         }
 
@@ -1840,6 +1866,16 @@
             }
 
             .project-gallery.format-switcher .fs-video-wrap {
+                height: min(50vh, 480px);
+            }
+
+            .project-gallery.multi-format-switcher {
+                flex-direction: column;
+                max-width: 420px;
+                gap: 2rem;
+            }
+
+            .fs-concept-block .fs-video-wrap {
                 height: min(50vh, 480px);
             }
 
@@ -6681,11 +6717,32 @@
                     '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
                 ],
                 result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
-                galleryStyle: 'stacked',
-                videos: [
-                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4', orientation: 'vertical', caption: 'Concept 1: Resale blouse — from phone photo to on-model listing image' },
-                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4', orientation: 'square', caption: 'Concept 1, delivered as 1:1' },
-                    { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4', orientation: 'square', caption: 'Concept 2: Resale earrings — clean background, delivered as 1:1' }
+                videoConcepts: [
+                    {
+                        label: 'Concept 1 — Resale blouse',
+                        caption: 'From phone photo to on-model listing image.',
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: 'Concept 2 — Resale earrings',
+                        caption: 'Clean studio background, straight from a phone photo.',
+                        hooks: [
+                            {
+                                label: 'Hook 1',
+                                formats: [
+                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
+                                ]
+                            }
+                        ]
+                    }
                 ]
             },
             polarpro: {
@@ -7106,7 +7163,27 @@
 
             if (p.formatSwitcher) {
                 gallery.className = 'project-gallery format-switcher';
-                renderFormatSwitcher(gallery, p);
+                renderFormatSwitcher(gallery, p.hooks);
+                showPage('project-detail', 'none');
+                setProjectUrl(id, historyMode);
+                return;
+            }
+
+            if (p.videoConcepts) {
+                gallery.className = 'project-gallery multi-format-switcher';
+                gallery.innerHTML = '';
+                p.videoConcepts.forEach(concept => {
+                    const block = document.createElement('div');
+                    block.className = 'fs-concept-block';
+                    const label = document.createElement('p');
+                    label.className = 'fs-concept-label';
+                    label.textContent = concept.label;
+                    block.appendChild(label);
+                    const switcherEl = document.createElement('div');
+                    block.appendChild(switcherEl);
+                    gallery.appendChild(block);
+                    renderFormatSwitcher(switcherEl, concept.hooks, concept.caption);
+                });
                 showPage('project-detail', 'none');
                 setProjectUrl(id, historyMode);
                 return;
@@ -7217,7 +7294,7 @@
         // One video, with tabs to pick the hook and the aspect ratio, so a
         // single shoot visibly repurposes into every placement a client
         // needs instead of a fixed gallery of separate clips.
-        function renderFormatSwitcher(gallery, p) {
+        function renderFormatSwitcher(gallery, hooks, caption) {
             let activeHook = 0;
             let activeFormat = 0;
 
@@ -7225,7 +7302,7 @@
                 '<div class="fs-tabs fs-hooks"></div>' +
                 '<div class="fs-video-wrap"><video class="fs-video" controls playsinline preload="metadata"><source type="video/mp4"></video></div>' +
                 '<div class="fs-tabs fs-formats"></div>' +
-                '<p class="fs-caption">Same shoot, repurposed for every placement.</p>';
+                '<p class="fs-caption">' + (caption || 'Same shoot, repurposed for every placement.') + '</p>';
 
             const hookTabs = gallery.querySelector('.fs-hooks');
             const formatTabs = gallery.querySelector('.fs-formats');
@@ -7235,7 +7312,7 @@
 
             function renderHookTabs() {
                 hookTabs.innerHTML = '';
-                p.hooks.forEach((h, i) => {
+                hooks.forEach((h, i) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'filter-btn' + (i === activeHook ? ' active' : '');
@@ -7252,7 +7329,7 @@
 
             function renderFormatTabs() {
                 formatTabs.innerHTML = '';
-                p.hooks[activeHook].formats.forEach((f, i) => {
+                hooks[activeHook].formats.forEach((f, i) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'filter-btn' + (i === activeFormat ? ' active' : '');
@@ -7268,7 +7345,7 @@
             }
 
             function updateVideo() {
-                const f = p.hooks[activeHook].formats[activeFormat];
+                const f = hooks[activeHook].formats[activeFormat];
                 videoWrap.style.aspectRatio = f.ratio;
                 if (source.getAttribute('src') !== f.src) {
                     source.src = f.src;
