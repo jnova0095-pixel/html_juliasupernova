@@ -1362,10 +1362,57 @@
            every narrower layout already does. Force that same clean
            stack a bit earlier, just for carousel pages. */
         @media (max-width: 1080px) {
-            .pd-top:has(> .project-gallery.carousel3) {
+            .pd-top:has(> .project-gallery.carousel3),
+            .pd-top:has(> .project-gallery.format-switcher) {
                 flex-direction: column;
                 gap: 2rem;
             }
+        }
+
+        /* Hook/format switcher (Wix Harmony): one video, with controls to
+           pick the hook and the aspect ratio, so the same shoot visibly
+           repurposes into every placement instead of a fixed gallery of
+           separate clips. */
+        .project-gallery.format-switcher {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .pd-top .project-gallery.format-switcher {
+            width: auto;
+            max-width: 100%;
+        }
+
+        .fs-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .fs-video-wrap {
+            height: min(58vh, 580px);
+            max-width: 100%;
+            background: #000;
+            border-radius: var(--radius-video);
+            overflow: hidden;
+        }
+
+        .fs-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+            display: block;
+        }
+
+        .fs-caption {
+            font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
         }
 
         /* Cap the hero video by height (not column width) so a single
@@ -1646,6 +1693,23 @@
                 height: auto;
                 width: 100%;
                 max-width: 100%;
+            }
+
+            /* The format switcher isn't a multi-cell gallery (it's one
+               video and two rows of tabs), so it opts out of the generic
+               swipeable-carousel rule above entirely rather than being
+               reset by it. */
+            .project-gallery.format-switcher {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                max-width: 420px;
+                overflow: visible;
+                gap: 1rem;
+            }
+
+            .project-gallery.format-switcher .fs-video-wrap {
+                height: min(50vh, 480px);
             }
 
             /* The desktop side-by-side pair falls back to the same
@@ -2271,6 +2335,10 @@
             .hero-sticker {
                 animation: none;
                 transform: translate(-50%, calc(-50% + var(--nudge-y, 0px))) rotate(var(--r, 0deg));
+            }
+
+            .logo-row-track {
+                animation: none;
             }
         }
 
@@ -2931,22 +2999,41 @@
         }
 
         /* Flat logo wall — no grid lines/cells, just evenly spaced marks
-           in muted grayscale that bloom to full color on hover. */
+           in muted grayscale that bloom to full color on hover. Scrolls
+           left to right as a continuous, seamless loop (the track holds
+           two identical copies of the logos end to end; the loop resets
+           the instant the first copy has fully passed). */
         .logo-row {
             margin-top: 2.75rem;
             width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .logo-row-track {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            justify-content: center;
-            row-gap: 2.75rem;
+            width: max-content;
             column-gap: clamp(2.5rem, 6vw, 5rem);
+            animation: logo-row-scroll 32s linear infinite;
+        }
+
+        .logo-row:hover .logo-row-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes logo-row-scroll {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
         }
 
         .logo-row-item {
             display: flex;
             align-items: center;
             justify-content: center;
+            flex: 0 0 auto;
             cursor: pointer;
         }
 
@@ -2984,9 +3071,9 @@
         }
 
         @media (max-width: 700px) {
-            .logo-row {
+            .logo-row-track {
                 column-gap: 2rem;
-                row-gap: 2rem;
+                animation-duration: 22s;
             }
 
             .logo-row-item img {
@@ -4792,9 +4879,8 @@
                         </div>
                     </div>
 
-                    <!-- Wix Harmony (horizontal showreel piece) — page not built yet,
-                         not clickable until it exists -->
-                    <div class="showreel-card horizontal">
+                    <!-- Wix Harmony -->
+                    <div class="showreel-card horizontal" onclick="openProject('wixharmony')">
                         <video autoplay muted loop playsinline preload="metadata">
                             <source src="https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-16x9-hook-1-detail.mp4" type="video/mp4">
                         </video>
@@ -4802,8 +4888,9 @@
                             <div class="showreel-overlay-content">
                                 <div>
                                     <div class="showreel-overlay-title">Wix Harmony</div>
-                                    <div class="showreel-overlay-tag">Coming Soon</div>
+                                    <div class="showreel-overlay-tag">Brand Partnership</div>
                                 </div>
+                                <div class="showreel-expand">&#8599;</div>
                             </div>
                         </div>
                     </div>
@@ -4814,13 +4901,29 @@
         <section class="clients-section" id="clients">
             <p class="section-label reveal">Stories Told For</p>
             <div class="logo-row reveal">
-                <div class="logo-row-item" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
-                <div class="logo-row-item"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
+                <div class="logo-row-track">
+                    <div class="logo-row-item" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('wixharmony')"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
+                    <div class="logo-row-item"><img src="client-lifesum.svg" alt="Lifesum" loading="lazy"></div>
+                    <div class="logo-row-item"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
+                    <div class="logo-row-item"><img src="client-headway.png" alt="Headway" loading="lazy"></div>
+                    <!-- Duplicate set so the track loops seamlessly -->
+                    <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('durable')" aria-hidden="true"><img class="logo-sm" src="client-durable.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('koalendar')" aria-hidden="true"><img src="client-koalendar.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('fiverr')" aria-hidden="true"><img src="client-fiverr.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('maggie')" aria-hidden="true"><img class="logo-lg" src="client-maggi.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('wixharmony')" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" aria-hidden="true"><img src="client-lifesum.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" aria-hidden="true"><img src="client-headway.png" alt="" loading="lazy"></div>
+                </div>
             </div>
         </section>
 
@@ -6443,6 +6546,55 @@
                     { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/claude-detail.mp4', orientation: 'horizontal' }
                 ]
             },
+            wixharmony: {
+                title: 'Wix Harmony — Café Supernova',
+                tags: ['Brand Partnership'],
+                objective: [
+                    'Make Wix Harmony feel like something anyone could actually use, not another software demo',
+                    'Give Wix one shoot that drops into every placement they run it in'
+                ],
+                deliverables: '1 UGC concept, 3 hook variations, delivered in 4 aspect ratios (9:16, 4:5, 1:1, 16:9)',
+                timeline: 'Concept pitch to multi-format delivery.',
+                challenge: 'Make a brand-new AI website builder feel real and personal, in a format built for the feed, not a product demo.',
+                solution: [
+                    '**A real party, not a staged demo.** Turned my own apartment into "Café Supernova" for a day: friends ordered real drinks from a real menu site, and checkout cost one hug.',
+                    '**Built it on camera, start to finish.** Described the café to Aria, Wix Harmony\'s AI agent, in my own words, then shaped the drink menu, colors and ordering flow by hand before hitting publish.',
+                    '**Three hooks, one story.** Wrote and filmed three different cold opens for the same edit, so Wix could test which one hooks people faster.',
+                    '**One shoot, four formats.** Delivered all three hooks in 9:16, 4:5, 1:1 and 16:9 — the toggle below is the actual deliverable, not a mockup.'
+                ],
+                result: 'Delivered as part of Wix\'s official Wix Harmony creator partnership: 3 hook variations across 4 aspect ratios, ready for every placement Wix runs it in.',
+                formatSwitcher: true,
+                hooks: [
+                    {
+                        label: 'Hook 1',
+                        formats: [
+                            { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-9x16-hook-1-detail.mp4' },
+                            { label: '4:5', ratio: '4 / 5', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-4x5-hook-1-detail.mp4' },
+                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-1x1-hook-1-detail.mp4' },
+                            { label: '16:9', ratio: '16 / 9', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-16x9-hook-1-detail.mp4' }
+                        ]
+                    },
+                    {
+                        label: 'Hook 2',
+                        formats: [
+                            { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-9x16-hook-2-detail.mp4' },
+                            { label: '4:5', ratio: '4 / 5', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-4x5-hook-2-detail.mp4' },
+                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-1x1-hook-2-detail.mp4' },
+                            { label: '16:9', ratio: '16 / 9', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-16x9-hook-2-detail.mp4' }
+                        ]
+                    },
+                    {
+                        label: 'Hook 3',
+                        formats: [
+                            { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-9x16-hook-3-detail.mp4' },
+                            { label: '4:5', ratio: '4 / 5', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-4x5-hook-3-detail.mp4' },
+                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-1x1-hook-3-detail.mp4' },
+                            { label: '16:9', ratio: '16 / 9', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/wix-16x9-hook-3-detail.mp4' }
+                        ]
+                    }
+                ],
+                videos: []
+            },
             vinted: {
                 title: 'Vinted',
                 tags: ['Spec work'],
@@ -6684,6 +6836,15 @@
             renderRichText(resultEl, p.result);
 
             gallery.innerHTML = '';
+
+            if (p.formatSwitcher) {
+                gallery.className = 'project-gallery format-switcher';
+                renderFormatSwitcher(gallery, p);
+                showPage('project-detail', 'none');
+                setProjectUrl(id, historyMode);
+                return;
+            }
+
             const hasHorizontal = p.videos.some(v => v.orientation === 'horizontal');
             const isCarousel3 = p.galleryStyle === 'carousel3';
             const isStacked = p.galleryStyle === 'stacked';
@@ -6759,6 +6920,75 @@
 
             showPage('project-detail', 'none');
             setProjectUrl(id, historyMode);
+        }
+
+        // One video, with tabs to pick the hook and the aspect ratio, so a
+        // single shoot visibly repurposes into every placement a client
+        // needs instead of a fixed gallery of separate clips.
+        function renderFormatSwitcher(gallery, p) {
+            let activeHook = 0;
+            let activeFormat = 0;
+
+            gallery.innerHTML =
+                '<div class="fs-tabs fs-hooks"></div>' +
+                '<div class="fs-video-wrap"><video class="fs-video" controls playsinline preload="metadata"><source type="video/mp4"></video></div>' +
+                '<div class="fs-tabs fs-formats"></div>' +
+                '<p class="fs-caption">Same shoot, repurposed for every placement.</p>';
+
+            const hookTabs = gallery.querySelector('.fs-hooks');
+            const formatTabs = gallery.querySelector('.fs-formats');
+            const videoWrap = gallery.querySelector('.fs-video-wrap');
+            const video = gallery.querySelector('.fs-video');
+            const source = video.querySelector('source');
+
+            function renderHookTabs() {
+                hookTabs.innerHTML = '';
+                p.hooks.forEach((h, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'filter-btn' + (i === activeHook ? ' active' : '');
+                    btn.textContent = h.label;
+                    btn.addEventListener('click', () => {
+                        activeHook = i;
+                        activeFormat = 0;
+                        renderHookTabs();
+                        renderFormatTabs();
+                    });
+                    hookTabs.appendChild(btn);
+                });
+            }
+
+            function renderFormatTabs() {
+                formatTabs.innerHTML = '';
+                p.hooks[activeHook].formats.forEach((f, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'filter-btn' + (i === activeFormat ? ' active' : '');
+                    btn.textContent = f.label;
+                    btn.addEventListener('click', () => {
+                        activeFormat = i;
+                        renderFormatTabs();
+                        updateVideo();
+                    });
+                    formatTabs.appendChild(btn);
+                });
+                updateVideo();
+            }
+
+            function updateVideo() {
+                const f = p.hooks[activeHook].formats[activeFormat];
+                videoWrap.style.aspectRatio = f.ratio;
+                if (source.getAttribute('src') !== f.src) {
+                    source.src = f.src;
+                    video.load();
+                    video.addEventListener('loadedmetadata', () => {
+                        video.currentTime = 0.1;
+                    }, { once: true });
+                }
+            }
+
+            renderHookTabs();
+            renderFormatTabs();
         }
 
         // Writes the URL for a project without touching the DOM. 'push' (the
