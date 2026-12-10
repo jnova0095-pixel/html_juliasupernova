@@ -7089,13 +7089,13 @@
 
             const hasHorizontal = p.videos.some(v => v.orientation === 'horizontal');
             // 'carousel3' and 'stacked' both mean "show these full-size,
-            // not in the cropped default grid" — the only real difference
-            // is whether there are enough videos to need arrows. Up to 4
-            // fit on screen at once, so only >4 gets the scrolling track;
-            // 2-4 just render as a plain row, however they're tagged.
+            // not in the cropped default grid" — every overflow gallery
+            // now just wraps into rows (see .project-gallery.stacked),
+            // however many videos there are, instead of hiding any of
+            // them behind arrows.
             const isOverflowGallery = p.galleryStyle === 'carousel3' || p.galleryStyle === 'stacked';
-            const isCarousel3 = isOverflowGallery && p.videos.length > 4;
-            const isStacked = isOverflowGallery && !isCarousel3;
+            const isCarousel3 = false;
+            const isStacked = isOverflowGallery;
             gallery.className = 'project-gallery'
                 + (p.videos.length === 1 ? ' single' : '')
                 + (hasHorizontal ? ' has-horizontal' : '')
