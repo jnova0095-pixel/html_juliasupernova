@@ -1389,8 +1389,7 @@
            stack a bit earlier, just for carousel pages. */
         @media (max-width: 1080px) {
             .pd-top:has(> .project-gallery.carousel3),
-            .pd-top:has(> .project-gallery.format-switcher),
-            .pd-top:has(> .project-gallery.multi-format-switcher) {
+            .pd-top:has(> .project-gallery.format-switcher) {
                 flex-direction: column;
                 gap: 2rem;
             }
@@ -1407,8 +1406,7 @@
             gap: 1rem;
         }
 
-        .pd-top .project-gallery.format-switcher,
-        .pd-top .project-gallery.multi-format-switcher {
+        .pd-top .project-gallery.format-switcher {
             width: auto;
             max-width: 100%;
         }
@@ -1440,30 +1438,6 @@
             font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
             font-size: 0.85rem;
             color: var(--text-secondary);
-            text-align: center;
-        }
-
-        /* Several independent hook/format switchers on one page (Bazaart:
-           a separate product per concept, each with its own hooks), as
-           opposed to the single-concept case above (Wix Harmony). */
-        .project-gallery.multi-format-switcher {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2.5rem;
-        }
-
-        .fs-concept-block {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .fs-concept-label {
-            font-family: 'Aeonik', 'Helvetica Neue', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
             text-align: center;
         }
 
@@ -1866,16 +1840,6 @@
             }
 
             .project-gallery.format-switcher .fs-video-wrap {
-                height: min(50vh, 480px);
-            }
-
-            .project-gallery.multi-format-switcher {
-                flex-direction: column;
-                max-width: 420px;
-                gap: 2rem;
-            }
-
-            .fs-concept-block .fs-video-wrap {
                 height: min(50vh, 480px);
             }
 
@@ -3200,6 +3164,14 @@
             filter: grayscale(0);
             opacity: 1;
             transform: scale(1.08);
+        }
+
+        /* Bazaart's source file is the only logo with real color in it, so
+           a plain hover rule would make it stand out from every other logo
+           (which has no color to reveal). Keep it flat/grayscale like the
+           rest, still with the same opacity/scale pop on hover. */
+        .logo-row-item:hover img.no-color-hover {
+            filter: grayscale(1);
         }
 
         /* Coke Zero, Maggi and PolarPro read visually smaller than the
@@ -5059,7 +5031,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')"><img src="client-lifesum.svg" alt="Lifesum" loading="lazy"></div>
-                    <div class="logo-row-item" onclick="openProject('bazaart')"><img src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')"><img class="no-color-hover" src="client-bazaart.png" alt="Bazaart" loading="lazy"></div>
                     <div class="logo-row-item"><img src="client-headway.png" alt="Headway" loading="lazy"></div>
                     <!-- Duplicate set so the track loops seamlessly -->
                     <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
@@ -5070,7 +5042,7 @@
                     <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('wixharmony')" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" onclick="openProject('lifesum')" aria-hidden="true"><img src="client-lifesum.svg" alt="" loading="lazy"></div>
-                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img src="client-bazaart.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('bazaart')" aria-hidden="true"><img class="no-color-hover" src="client-bazaart.png" alt="" loading="lazy"></div>
                     <div class="logo-row-item" aria-hidden="true"><img src="client-headway.png" alt="" loading="lazy"></div>
                 </div>
             </div>
@@ -6717,30 +6689,21 @@
                     '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
                 ],
                 result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
-                videoConcepts: [
+                formatSwitcher: true,
+                hooks: [
                     {
                         label: 'Concept 1 — Resale blouse',
                         caption: 'From phone photo to on-model listing image.',
-                        hooks: [
-                            {
-                                label: 'Hook 1',
-                                formats: [
-                                    { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
-                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
-                                ]
-                            }
+                        formats: [
+                            { label: '9:16', ratio: '9 / 16', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-hook-1-detail.mp4' },
+                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video1-1x1-detail.mp4' }
                         ]
                     },
                     {
                         label: 'Concept 2 — Resale earrings',
                         caption: 'Clean studio background, straight from a phone photo.',
-                        hooks: [
-                            {
-                                label: 'Hook 1',
-                                formats: [
-                                    { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
-                                ]
-                            }
+                        formats: [
+                            { label: '1:1', ratio: '1 / 1', src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/bazaart-video2-1x1-detail.mp4' }
                         ]
                     }
                 ]
@@ -7169,25 +7132,6 @@
                 return;
             }
 
-            if (p.videoConcepts) {
-                gallery.className = 'project-gallery multi-format-switcher';
-                gallery.innerHTML = '';
-                p.videoConcepts.forEach(concept => {
-                    const block = document.createElement('div');
-                    block.className = 'fs-concept-block';
-                    const label = document.createElement('p');
-                    label.className = 'fs-concept-label';
-                    label.textContent = concept.label;
-                    block.appendChild(label);
-                    const switcherEl = document.createElement('div');
-                    block.appendChild(switcherEl);
-                    gallery.appendChild(block);
-                    renderFormatSwitcher(switcherEl, concept.hooks, concept.caption);
-                });
-                showPage('project-detail', 'none');
-                setProjectUrl(id, historyMode);
-                return;
-            }
 
             const hasHorizontal = p.videos.some(v => v.orientation === 'horizontal');
             // 'carousel3' and 'stacked' both mean "show these full-size,
@@ -7302,11 +7246,13 @@
             // pre-chosen before the viewer has actually clicked anything.
             let activeFormat = hooks[0].formats.length > 1 ? 0 : null;
 
+            const defaultCaption = caption || 'Same shoot, repurposed for every placement.';
+
             gallery.innerHTML =
                 '<div class="fs-tabs fs-hooks"></div>' +
                 '<div class="fs-video-wrap"><video class="fs-video" controls playsinline preload="metadata"><source type="video/mp4"></video></div>' +
                 '<div class="fs-tabs fs-formats"></div>' +
-                '<p class="fs-caption">' + (caption || 'Same shoot, repurposed for every placement.') + '</p>';
+                '<p class="fs-caption"></p>';
 
             const hookTabs = gallery.querySelector('.fs-hooks');
             const formatTabs = gallery.querySelector('.fs-formats');
@@ -7357,6 +7303,7 @@
                 }
                 videoWrap.style.display = '';
                 captionEl.style.display = '';
+                captionEl.textContent = hooks[activeHook].caption || defaultCaption;
                 const f = hooks[activeHook].formats[activeFormat];
                 videoWrap.style.aspectRatio = f.ratio;
                 if (source.getAttribute('src') !== f.src) {
