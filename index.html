@@ -7296,7 +7296,11 @@
         // needs instead of a fixed gallery of separate clips.
         function renderFormatSwitcher(gallery, hooks, caption) {
             let activeHook = 0;
-            let activeFormat = 0;
+            // null = nothing picked yet. A hook with only one format starts
+            // this way instead of auto-selecting it, so a single-format
+            // hook (e.g. Bazaart's earrings concept, 1:1 only) doesn't look
+            // pre-chosen before the viewer has actually clicked anything.
+            let activeFormat = hooks[0].formats.length > 1 ? 0 : null;
 
             gallery.innerHTML =
                 '<div class="fs-tabs fs-hooks"></div>' +
@@ -7307,6 +7311,7 @@
             const hookTabs = gallery.querySelector('.fs-hooks');
             const formatTabs = gallery.querySelector('.fs-formats');
             const videoWrap = gallery.querySelector('.fs-video-wrap');
+            const captionEl = gallery.querySelector('.fs-caption');
             const video = gallery.querySelector('.fs-video');
             const source = video.querySelector('source');
 
@@ -7319,7 +7324,7 @@
                     btn.textContent = h.label;
                     btn.addEventListener('click', () => {
                         activeHook = i;
-                        activeFormat = 0;
+                        activeFormat = hooks[i].formats.length > 1 ? 0 : null;
                         renderHookTabs();
                         renderFormatTabs();
                     });
@@ -7345,6 +7350,13 @@
             }
 
             function updateVideo() {
+                if (activeFormat === null) {
+                    videoWrap.style.display = 'none';
+                    captionEl.style.display = 'none';
+                    return;
+                }
+                videoWrap.style.display = '';
+                captionEl.style.display = '';
                 const f = hooks[activeHook].formats[activeFormat];
                 videoWrap.style.aspectRatio = f.ratio;
                 if (source.getAttribute('src') !== f.src) {
