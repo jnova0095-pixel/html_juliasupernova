@@ -2272,6 +2272,10 @@
                 animation: none;
                 transform: translate(-50%, calc(-50% + var(--nudge-y, 0px))) rotate(var(--r, 0deg));
             }
+
+            .logo-row-track {
+                animation: none;
+            }
         }
 
         .waxseal {
@@ -2931,22 +2935,41 @@
         }
 
         /* Flat logo wall — no grid lines/cells, just evenly spaced marks
-           in muted grayscale that bloom to full color on hover. */
+           in muted grayscale that bloom to full color on hover. Scrolls
+           left to right as a continuous, seamless loop (the track holds
+           two identical copies of the logos end to end; the loop resets
+           the instant the first copy has fully passed). */
         .logo-row {
             margin-top: 2.75rem;
             width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .logo-row-track {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            justify-content: center;
-            row-gap: 2.75rem;
+            width: max-content;
             column-gap: clamp(2.5rem, 6vw, 5rem);
+            animation: logo-row-scroll 32s linear infinite;
+        }
+
+        .logo-row:hover .logo-row-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes logo-row-scroll {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
         }
 
         .logo-row-item {
             display: flex;
             align-items: center;
             justify-content: center;
+            flex: 0 0 auto;
             cursor: pointer;
         }
 
@@ -2984,9 +3007,9 @@
         }
 
         @media (max-width: 700px) {
-            .logo-row {
+            .logo-row-track {
                 column-gap: 2rem;
-                row-gap: 2rem;
+                animation-duration: 22s;
             }
 
             .logo-row-item img {
@@ -4814,13 +4837,23 @@
         <section class="clients-section" id="clients">
             <p class="section-label reveal">Stories Told For</p>
             <div class="logo-row reveal">
-                <div class="logo-row-item" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
-                <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
-                <div class="logo-row-item"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
+                <div class="logo-row-track">
+                    <div class="logo-row-item" onclick="openProject('cokezero')"><img class="logo-lg" src="client-cokezero.svg" alt="Coca-Cola" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('durable')"><img class="logo-sm" src="client-durable.svg" alt="Durable" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('koalendar')"><img src="client-koalendar.png" alt="Koalendar" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('fiverr')"><img src="client-fiverr.svg" alt="Fiverr" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('maggie')"><img class="logo-lg" src="client-maggi.svg" alt="Maggi" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('polarpro')"><img class="logo-xl" src="client-polarpro.png" alt="PolarPro" loading="lazy"></div>
+                    <div class="logo-row-item"><img src="client-wix.png" alt="Wix" loading="lazy"></div>
+                    <!-- Duplicate set so the track loops seamlessly -->
+                    <div class="logo-row-item" onclick="openProject('cokezero')" aria-hidden="true"><img class="logo-lg" src="client-cokezero.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('durable')" aria-hidden="true"><img class="logo-sm" src="client-durable.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('koalendar')" aria-hidden="true"><img src="client-koalendar.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('fiverr')" aria-hidden="true"><img src="client-fiverr.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('maggie')" aria-hidden="true"><img class="logo-lg" src="client-maggi.svg" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" onclick="openProject('polarpro')" aria-hidden="true"><img class="logo-xl" src="client-polarpro.png" alt="" loading="lazy"></div>
+                    <div class="logo-row-item" aria-hidden="true"><img src="client-wix.png" alt="" loading="lazy"></div>
+                </div>
             </div>
         </section>
 
