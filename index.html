@@ -1642,6 +1642,15 @@
             margin-bottom: 0;
         }
 
+        .pd-review-card {
+            border-top: 1px solid rgba(28, 27, 27, 0.1);
+            border-bottom: 1px solid rgba(28, 27, 27, 0.1);
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
         .pd-body-block p:not(.pd-label),
         .pd-body-block li {
             font-size: 1.15rem;
@@ -3830,6 +3839,82 @@
             line-height: 1.6;
         }
 
+        /* Reviews Section — same hairline-divider language as the project
+           detail sidebar (.d-sp) and Services tabs: no boxed/shadowed
+           cards, just typography and thin rgba(28,27,27,0.1) rules. */
+        .reviews-section {
+            padding: 6rem 3rem;
+            background: var(--bg-primary);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(28, 27, 27, 0.1);
+            border-left: 1px solid rgba(28, 27, 27, 0.1);
+        }
+
+        .review-card {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            border-right: 1px solid rgba(28, 27, 27, 0.1);
+            border-bottom: 1px solid rgba(28, 27, 27, 0.1);
+        }
+
+        .review-text {
+            color: var(--text-primary);
+            font-family: 'Aeonik', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: auto;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .review-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .review-author-name {
+            font-family: 'Aeonik', sans-serif;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .review-author-company {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
         /* CTA Section */
         .cta-section {
             padding: 6rem 3rem;
@@ -4650,24 +4735,24 @@
             .reviews-grid {
                 display: grid !important;
                 grid-template-columns: 1fr !important;
-                gap: 1.5rem !important;
+                gap: 0 !important;
                 width: 100vw !important;
                 max-width: 100vw !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 margin-left: 0 !important;
                 margin-right: 0 !important;
+                border-left: none !important;
                 box-sizing: border-box !important;
             }
 
             .review-card {
-                padding: 1.5rem !important;
-                width: calc(100vw - 3rem) !important;
-                max-width: calc(100vw - 3rem) !important;
+                padding: 1.75rem 1.5rem !important;
+                width: 100% !important;
+                max-width: 100% !important;
                 box-sizing: border-box !important;
-                margin: 0 1.5rem !important;
-                margin-left: 1.5rem !important;
-                margin-right: 1.5rem !important;
+                margin: 0 !important;
+                border-right: none !important;
             }
 
             .review-text {
@@ -4681,7 +4766,7 @@
                 width: 100%;
             }
 
-            .reviewer-info {
+            .review-author-info {
                 width: 100%;
             }
 
@@ -5360,6 +5445,114 @@
             </div>
         </section>
 
+        <!-- Reviews Section -->
+        <section class="reviews-section" style="position: relative;">
+            <div class="section-container">
+                <div class="section-header">
+                    <p class="section-label">Reviews</p>
+                    <p class="section-subtitle">Don't take my word for it.</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            Julia created a great video for Lifesum that was high quality, on brand and felt authentic. She was professional, responsive and genuinely a pleasure to work with throughout the whole process. We don't usually bring the same creator back for multiple projects, but her work has been so strong that we keep asking her back.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="Lifesum logo.png" alt="Ellen">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Ellen</div>
+                                <div class="review-author-company">Social Media and Channel Manager, Lifesum</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            Working with Julia has been an absolute pleasure. Her creativity, storytelling and incredible attention to detail consistently make her content stand out. She has a real talent for bringing our product to life in a way that feels authentic, engaging and aligned with our brand. From concept development to final delivery, she's incredibly collaborative, receptive to feedback and often exceeds our expectations. There's a reason we keep coming back to work with her!
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="durable-logo.png" alt="Christine Colling">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Christine Colling</div>
+                                <div class="review-author-company">Social Media & Content Manager, Durable</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            Working with Julia was such a pleasure! She was incredibly professional, communicative, and easy to collaborate with. She took our brief and ran with it, delivering a video that was really creative and fun to watch. She also met every deadline and was open to feedback, which made the whole process feel effortless. We'd happily work with her again.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="client-wix.png" alt="Nittany Manson">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Nittany Manson</div>
+                                <div class="review-author-company">Partnerships & Social Content Manager, Wix</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            Julia at Supernova Studio created a natural and engaging piece for AirBrush Studio that captured exactly the workflow we wanted to showcase. Professional, creative and easy to work with.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="Airbrush studio logo.png" alt="Lia Qu">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Lia Qu</div>
+                                <div class="review-author-company">Product Director, AirBrush Studio</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 5 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            It was a pleasure working with such a professional as Julia. She delivered content on time and showed genuine engagement.
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="Headway logo.jpeg" alt="Rita">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Rita</div>
+                                <div class="review-author-company">Creative Marketing Team, Headway Inc</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 6 -->
+                    <div class="review-card">
+                        <p class="review-text">
+                            Working with Julia was a genuine pleasure. She made the whole process smooth and delivered content that was a great fit for Bazaart. Would love to collaborate again!
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">
+                                <img src="Deb bazaart.jpeg" alt="Deborah Bitton">
+                            </div>
+                            <div class="review-author-info">
+                                <div class="review-author-name">Deborah Bitton</div>
+                                <div class="review-author-company">Creative Director, Bazaart</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Durable Case Study -->
         <section class="case-study-section" id="durable-case-study">
             <div class="case-study-head">
@@ -5408,7 +5601,6 @@
             </div>
         </section>
 
-        <!-- Clients Section -->
         <!-- Contact / Footer CTA -->
         <section class="footer-cta" id="book">
             <div class="footer-cta-top">
@@ -5988,6 +6180,10 @@
                     <div class="pd-body-block">
                         <p class="pd-label">The Result</p>
                         <p id="project-detail-result"></p>
+                    </div>
+                    <div class="pd-body-block" id="project-detail-review-block" style="display:none;">
+                        <p class="pd-label">Client Review</p>
+                        <div class="review-card pd-review-card" id="project-detail-review"></div>
                     </div>
                 </div>
             </div>
@@ -6693,6 +6889,12 @@
                     '**Wrote the CTA to invite a reply, not a click.** Closed on "Share," pulled straight from the brand\'s prompt to comment the meal you default to in winter.'
                 ],
                 result: 'Delivered as a native creator post for Lifesum\'s "Stay Grounded" November brief, built to run as-is on Instagram and TikTok.',
+                review: {
+                    text: 'Julia created a great video for Lifesum that was high quality, on brand and felt authentic. She was professional, responsive and genuinely a pleasure to work with throughout the whole process. We don\'t usually bring the same creator back for multiple projects, but her work has been so strong that we keep asking her back.',
+                    name: 'Ellen',
+                    company: 'Social Media and Channel Manager, Lifesum',
+                    avatar: 'Lifesum logo.png'
+                },
                 videos: [
                     { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/lifesum-detail.mp4', orientation: 'vertical' }
                 ]
@@ -6711,6 +6913,12 @@
                     '**Delivered both formats the brief asked for.** Each concept went out as its original hook and as a 1:1 crop — no blurred or black side bars, cropped to fill the frame per Bazaart\'s content guidelines.'
                 ],
                 result: 'Delivered against Bazaart\'s April/May 2026 creator brief: 2 product concepts, each with its hook and a 1:1 crop, submitted through Bazaart\'s script-approval process before posting.',
+                review: {
+                    text: 'Working with Julia was a genuine pleasure. She made the whole process smooth and delivered content that was a great fit for Bazaart. Would love to collaborate again!',
+                    name: 'Deborah Bitton',
+                    company: 'Creative Director, Bazaart',
+                    avatar: 'Deb bazaart.jpeg'
+                },
                 conceptSwitcher: true,
                 videoConcepts: [
                     {
@@ -6830,6 +7038,12 @@
                     { src: 'wixharmony-site-order.jpg', caption: 'The order form friends actually used — checkout costs one hug.' }
                 ],
                 result: 'Delivered as part of Wix\'s official Wix Harmony creator partnership: 3 hook variations across 4 aspect ratios, ready for every placement Wix runs it in.',
+                review: {
+                    text: 'Working with Julia was such a pleasure! She was incredibly professional, communicative, and easy to collaborate with. She took our brief and ran with it, delivering a video that was really creative and fun to watch. She also met every deadline and was open to feedback, which made the whole process feel effortless. We\'d happily work with her again.',
+                    name: 'Nittany Manson',
+                    company: 'Partnerships & Social Content Manager, Wix',
+                    avatar: 'client-wix.png'
+                },
                 formatSwitcher: true,
                 hooks: [
                     {
@@ -6929,6 +7143,12 @@
                     '**Characters to test new angles.** *Girl, relax* pits a burnt-out founder doing everything by hand against a calm one who automates, so the product sells through contrast.'
                 ],
                 result: '[[230K+]] views and a [[4.51%]] average CTR on the Explorer series. Durable came back 3 times.',
+                review: {
+                    text: 'Working with Julia has been an absolute pleasure. Her creativity, storytelling and incredible attention to detail consistently make her content stand out. She has a real talent for bringing our product to life in a way that feels authentic, engaging and aligned with our brand. From concept development to final delivery, she\'s incredibly collaborative, receptive to feedback and often exceeds our expectations. There\'s a reason we keep coming back to work with her!',
+                    name: 'Christine Colling',
+                    company: 'Social Media & Content Manager, Durable',
+                    avatar: 'durable-logo.png'
+                },
                 galleryStyle: 'carousel3',
                 videos: [
                     { src: 'https://pub-8ba6caa391b54c4081c591b678b84bf6.r2.dev/Durable_1-detail.mp4', orientation: 'vertical', label: 'Explorer series: Lost in the woods', caption: 'Explorer series: Lost in the woods' },
@@ -7168,6 +7388,44 @@
             const resultEl = document.getElementById('project-detail-result');
             resultEl.innerHTML = '';
             renderRichText(resultEl, p.result);
+
+            const reviewBlock = document.getElementById('project-detail-review-block');
+            const reviewWrap = document.getElementById('project-detail-review');
+            reviewWrap.innerHTML = '';
+            if (p.review) {
+                reviewBlock.style.display = '';
+                const text = document.createElement('p');
+                text.className = 'review-text';
+                text.textContent = p.review.text;
+                reviewWrap.appendChild(text);
+
+                const author = document.createElement('div');
+                author.className = 'review-author';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'review-avatar';
+                const img = document.createElement('img');
+                img.src = p.review.avatar;
+                img.alt = p.review.name;
+                avatar.appendChild(img);
+                author.appendChild(avatar);
+
+                const info = document.createElement('div');
+                info.className = 'review-author-info';
+                const name = document.createElement('div');
+                name.className = 'review-author-name';
+                name.textContent = p.review.name;
+                info.appendChild(name);
+                const company = document.createElement('div');
+                company.className = 'review-author-company';
+                company.textContent = p.review.company;
+                info.appendChild(company);
+                author.appendChild(info);
+
+                reviewWrap.appendChild(author);
+            } else {
+                reviewBlock.style.display = 'none';
+            }
 
             gallery.innerHTML = '';
 
