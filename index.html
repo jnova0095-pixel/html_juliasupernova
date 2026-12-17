@@ -3615,6 +3615,7 @@
         }
 
         .services-detail-content p {
+            font-family: 'Aeonik', sans-serif;
             font-size: 1rem;
             font-weight: 300;
             color: var(--text-secondary);
@@ -3865,6 +3866,18 @@
             border-bottom: 1px solid rgba(28, 27, 27, 0.1);
         }
 
+        /* Same muted, tabular-numeral treatment as the project-detail
+           Details list's "01 / 02 / 03" numbers, reused here as a subtle
+           index across the six review cards. */
+        .review-num {
+            font-family: 'Aeonik Mono', 'Aeonik', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+            margin-bottom: -0.75rem;
+        }
+
         .review-text {
             color: var(--text-primary);
             font-family: 'Aeonik', sans-serif;
@@ -3892,7 +3905,12 @@
         .review-avatar img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            /* contain, not cover: Wix's logo is a wide wordmark, not a
+               square mark like the others, so cover's center-crop reduced
+               it to an unreadable sliver. Every other avatar here is
+               already square, so contain renders them identically to
+               cover while fixing Wix. */
+            object-fit: contain;
         }
 
         .review-author-info {
@@ -5456,6 +5474,7 @@
                 <div class="reviews-grid">
                     <!-- Review 1 -->
                     <div class="review-card">
+                        <span class="review-num">01</span>
                         <p class="review-text">
                             Julia created a great video for Lifesum that was high quality, on brand and felt authentic. She was professional, responsive and genuinely a pleasure to work with throughout the whole process. We don't usually bring the same creator back for multiple projects, but her work has been so strong that we keep asking her back.
                         </p>
@@ -5472,6 +5491,7 @@
 
                     <!-- Review 2 -->
                     <div class="review-card">
+                        <span class="review-num">02</span>
                         <p class="review-text">
                             Working with Julia has been an absolute pleasure. Her creativity, storytelling and incredible attention to detail consistently make her content stand out. She has a real talent for bringing our product to life in a way that feels authentic, engaging and aligned with our brand. From concept development to final delivery, she's incredibly collaborative, receptive to feedback and often exceeds our expectations. There's a reason we keep coming back to work with her!
                         </p>
@@ -5488,6 +5508,7 @@
 
                     <!-- Review 3 -->
                     <div class="review-card">
+                        <span class="review-num">03</span>
                         <p class="review-text">
                             Working with Julia was such a pleasure! She was incredibly professional, communicative, and easy to collaborate with. She took our brief and ran with it, delivering a video that was really creative and fun to watch. She also met every deadline and was open to feedback, which made the whole process feel effortless. We'd happily work with her again.
                         </p>
@@ -5504,6 +5525,7 @@
 
                     <!-- Review 4 -->
                     <div class="review-card">
+                        <span class="review-num">04</span>
                         <p class="review-text">
                             Julia at Supernova Studio created a natural and engaging piece for AirBrush Studio that captured exactly the workflow we wanted to showcase. Professional, creative and easy to work with.
                         </p>
@@ -5520,6 +5542,7 @@
 
                     <!-- Review 5 -->
                     <div class="review-card">
+                        <span class="review-num">05</span>
                         <p class="review-text">
                             It was a pleasure working with such a professional as Julia. She delivered content on time and showed genuine engagement.
                         </p>
@@ -5536,6 +5559,7 @@
 
                     <!-- Review 6 -->
                     <div class="review-card">
+                        <span class="review-num">06</span>
                         <p class="review-text">
                             Working with Julia was a genuine pleasure. She made the whole process smooth and delivered content that was a great fit for Bazaart. Would love to collaborate again!
                         </p>
